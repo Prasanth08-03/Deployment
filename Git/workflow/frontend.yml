@@ -1,0 +1,39 @@
+name: Frontend CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'Frontend/**'
+      - '.github/workflows/frontend.yml'
+
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'Frontend/**'
+      - '.github/workflows/frontend.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check HTML Files
+        run: |
+          test -f frontend/index.html
+          test -f frontend/register.html
+          test -f frontend/available.html
+          test -f frontend/enrolled.html
+
+      - name: Check CSS and JavaScript
+        run: |
+          test -f frontend/style.css
+          test -f frontend/myscript.js
+
+      - name: Frontend CI Success
+        run: echo "Frontend files checked successfully"
