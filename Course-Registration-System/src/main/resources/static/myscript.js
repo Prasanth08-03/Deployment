@@ -1,6 +1,6 @@
 
 function showCourses() {
-    fetch("https://your-backend.onrender.com/api/courses")
+    fetch("/Courses/availablecourse")
         .then((response) => response.json())
         .then((courses) => {
             const dataTable = document.getElementById("coursetable");
@@ -23,7 +23,7 @@ function showCourses() {
 }
 
 function showEnrolledStudents() {
-    fetch("http://localhost:8080/Courses/enrolled")
+    fetch("/Courses/enrolled")
         .then((response) => response.json())
         .then((students) => {
             const dataTable = document.getElementById("enrolledtable");
